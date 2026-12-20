@@ -15,7 +15,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-copier copy --data project_type=rust --data project_name=dogfood-workflow-check --data uses_git=true --defaults --force . "$work_dir_uses_git"
-copier copy --data project_type=rust --data project_name=dogfood-workflow-check --data uses_git=false --defaults --force . "$work_dir_no_git"
+copier copy --vcs-ref HEAD --data project_type=rust --data project_name=dogfood-workflow-check --data uses_git=true --defaults --force . "$work_dir_uses_git"
+copier copy --vcs-ref HEAD --data project_type=rust --data project_name=dogfood-workflow-check --data uses_git=false --defaults --force . "$work_dir_no_git"
 
 yamlfmt -verbose -lint -dstar "$work_dir_uses_git/.github/workflows/dogfood.yml" "$work_dir_no_git/.github/workflows/dogfood.yml"
