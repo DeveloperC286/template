@@ -4,6 +4,31 @@
     "config:best-practices"
   ],
   "automerge": true,
+  // Supply-chain cooldown: wait before raising (and auto-merging) a new
+  // release, to give the community time to spot a compromised one. Security
+  // updates (vulnerability alerts) bypass this.
+  // https://docs.renovatebot.com/key-concepts/minimum-release-age/
+  "minimumReleaseAge": "7 days",
+  // Don't create branches for updates that haven't passed minimumReleaseAge.
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "Lock file maintenance (e.g. the Nix flake lock) has no release timestamps, so minimumReleaseAge would hold it back forever.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Repology (Alpine apk packages) has no release timestamps, so minimumReleaseAge would hold it back forever.",
+      "matchDatasources": ["repology"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "GHCR has no release timestamps, so minimumReleaseAge would hold it back forever. These images are our own.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/developerc286/**"],
+      "minimumReleaseAge": null
+    }
+  ],
   "nix": {
     "enabled": true,
     "lockFileMaintenance": {
