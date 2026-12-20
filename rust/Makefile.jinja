@@ -50,7 +50,7 @@ fix-yaml-formatting:
 
 .PHONY: check-rust-linting
 check-rust-linting:
-	cargo clippy --verbose $(CARGO_LOCKED) -- -D warnings
+	cargo clippy --verbose $(CARGO_LOCKED) --all-targets -- -D warnings
 
 .PHONY: check-shell-linting
 check-shell-linting:
