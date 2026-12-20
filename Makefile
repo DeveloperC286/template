@@ -22,9 +22,17 @@ fix-yaml-formatting:
 check-github-actions-workflows-linting:
 	actionlint -verbose -color
 
-.PHONY: check-rendered-template
-check-rendered-template:
-	./ci/check-rendered-template.sh $(PROJECT_TYPE) $(USES_GIT)
+.PHONY: check-basic-rendered-template
+check-basic-rendered-template:
+	./ci/check-rendered-template.sh basic
+
+.PHONY: check-rust-rendered-template
+check-rust-rendered-template:
+	./ci/check-rendered-template.sh rust false
+
+.PHONY: check-rust-uses-git-rendered-template
+check-rust-uses-git-rendered-template:
+	./ci/check-rendered-template.sh rust true
 
 .PHONY: check-shell-linting
 check-shell-linting:
