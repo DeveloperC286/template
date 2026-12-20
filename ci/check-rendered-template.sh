@@ -20,11 +20,6 @@ project_name="rendered-template-check"
 template_dir=$(pwd)
 project_dir=$(mktemp -d)
 
-cleanup() {
-	rm -rf "$project_dir"
-}
-trap cleanup EXIT
-
 # Without --vcs-ref=HEAD Copier renders the latest release tag, not the working tree.
 copier copy --vcs-ref=HEAD --data project_type="$project_type" --data project_name="$project_name" --data uses_git="$uses_git" --defaults --force "$template_dir" "$project_dir"
 
