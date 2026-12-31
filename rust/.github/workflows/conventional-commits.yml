@@ -12,7 +12,7 @@ jobs:
     name: Linting
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/developerc286/conventional_commits_linter:0.17.1@sha256:f1b947937ee884ba7f886d04939cd4858f9aeafb50dcf94925a516c50e43021b
+      image: ghcr.io/developerc286/conventional_commits_linter:0.17.2@sha256:2f74d49e2907d359911a18cd540ec11667621558bf3134ff9fc8559be45ab74e
     steps:
       - name: Checkout code.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
